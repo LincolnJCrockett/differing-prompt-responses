@@ -20,7 +20,7 @@ def one(r):
     return {"call_key": key, "p_ai": c["structured"]["p_ai"], "call_id": c["call_id"]}
 
 
-def main(workers=3):
+def main(workers=int(os.environ.get("DPR_WORKERS", "3"))):
     done = {json.loads(l)["call_key"] for l in open(OUT, encoding="utf-8")} if OUT.exists() else set()
     rows = [json.loads(l) for l in open(DATA / "dataset" / "responses.jsonl", encoding="utf-8")]
     todo = [r for r in rows if r["source"] == "A" and r["arm"] in ("H", "A") and r["response"].strip()

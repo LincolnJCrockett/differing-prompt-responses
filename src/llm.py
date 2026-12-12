@@ -79,7 +79,7 @@ def call(*, model: str, system: str, user: str, effort: str, json_schema: dict |
             msg = (str(data.get("result", "")) if isinstance(data, dict) else "") + (proc.stderr or "")
             failed = proc.returncode != 0 or not isinstance(data, dict) or data.get("is_error")
             # Only failed calls are checked: a successful reply may legitimately discuss rate limits.
-            if failed and any(s in msg.lower() for s in ("usage limit", "limit reached", "hit your limit",
+            if failed and any(s in msg.lower() for s in ("usage limit", "limit reached", "hit your limit", "hour limit", "weekly limit",
                                                          "rate_limit", "rate limit")):
                 raise UsageLimitError(msg[-500:])
             if not failed:

@@ -4,6 +4,7 @@ results/STATUS.md current. Safe to re-run: every stage resumes.
 Stages: screen -> assign -> pilot (gate) -> generate -> compile -> judge -> analysis -> commit results.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -16,6 +17,7 @@ PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
 STATUS = ROOT / "results" / "STATUS.md"
 LOG = ROOT / "data" / "logs" / "run_all.log"
 USAGE_EXIT = 75
+W = os.environ.get("DPR_WORKERS", "3")
 
 
 def leaked(unit, arm):
@@ -89,18 +91,18 @@ def pilot_gate():
 
 def main():
     note("driver started")
-    if not stage("screening", ["src/screen.py", "--workers", "3"]):
+    if not stage("screening", ["src/screen.py", "--workers", W]):
         return
     if not stage("re-brief with writer guard", ["src/rebrief.py"]):
         return
     if not stage("assign tasks", ["src/assign.py"]):
         return
-    if not stage("pilot (5 units, excluded from analyses)", ["src/generate.py", "--pilot", "--workers", "3"]):
+    if not stage("pilot (5 units, excluded from analyses)", ["src/generate.py", "--pilot", "--workers", W]):
         return
     if not pilot_gate():
         return
     for attempt in range(3):  # re-runs pick up units that failed
-        if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", "3"]):
+        if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", W]):
             return
     n_units = len(list((ROOT / "data/interim/units").glob("T*.json")))
     units = [json.load(open(p, encoding="utf-8")) for p in (ROOT / "data/interim/units").glob("T*.json")]

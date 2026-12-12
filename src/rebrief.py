@@ -28,7 +28,7 @@ def one(r):
                            "usage": b["usage"]}}
 
 
-def main(workers=3):
+def main(workers=int(os.environ.get("DPR_WORKERS", "3"))):
     if not V1.exists():
         shutil.copy(SCR, V1)
     recs = [json.loads(l) for l in open(V1, encoding="utf-8")]
