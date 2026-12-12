@@ -1,0 +1,14 @@
+# Secrets
+.env
+*.key
+.claude/settings.local.json
+
+# Data (SWE-chat licence restricts redistribution; generated data released separately)
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
