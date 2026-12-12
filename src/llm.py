@@ -57,7 +57,7 @@ def call(*, model: str, system: str, user: str, effort: str, json_schema: dict |
     sandbox = tempfile.mkdtemp(prefix="dpr_")
     try:
         sp = os.path.join(sandbox, "system.md")
-        with open(sp, "w", encoding="utf-8") as f:
+        with open(sp, "w", encoding="utf-8", newline="") as f:  # no \n -> \r\n translation on Windows
             f.write(system)
         args = [_claude_bin(), "-p", "--output-format", "json", "--model", model, "--effort", effort,
                 "--tools", "", "--safe-mode", "--no-session-persistence", "--system-prompt-file", sp]
@@ -66,8 +66,11 @@ def call(*, model: str, system: str, user: str, effort: str, json_schema: dict |
         last = ""
         for attempt in range(len(retry_delays) + 1):
             t0 = time.time()
-            proc = subprocess.run(args, input=user, capture_output=True, text=True, encoding="utf-8",
-                                  errors="replace", cwd=sandbox, timeout=timeout, env=_env(raw_body_dir))
+            # Bytes, not text mode: text mode on Windows rewrites \n as \r\n in the prompt.
+            proc = subprocess.run(args, input=user.encode("utf-8"), capture_output=True, cwd=sandbox,
+                                  timeout=timeout, env=_env(raw_body_dir))
+            proc.stdout = proc.stdout.decode("utf-8", errors="replace")
+            proc.stderr = proc.stderr.decode("utf-8", errors="replace")
             out = (proc.stdout or "").strip()
             try:
                 data = json.loads(out) if out else None
