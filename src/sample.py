@@ -31,24 +31,47 @@ from config import HF_REPO, HF_REVISION, INTERIM, N_CANDIDATES, RAW, ROOT, SEED 
 COLS = ["session_id", "turn_number", "turn_type", "is_continuation", "content", "language", "agent", "prompt_intent"]
 
 
+def frame_ids(token):
+    sess_path = hf_hub_download(HF_REPO, "sessions.parquet", repo_type="dataset", revision=HF_REVISION,
+                                token=token, local_dir=RAW)
+    return sorted(pd.read_parquet(sess_path, columns=["session_id"])["session_id"].unique())
+
+
 def main():
+    """Batch 1 (pre-registered draw)."""
     load_dotenv(ROOT / ".env")
     token = os.environ["HF_TOKEN"]
     RAW.mkdir(parents=True, exist_ok=True)
     INTERIM.mkdir(parents=True, exist_ok=True)
-
-    # 1. Sampling frame and draw
-    sess_path = hf_hub_download(HF_REPO, "sessions.parquet", repo_type="dataset", revision=HF_REVISION,
-                                token=token, local_dir=RAW)
-    ids = sorted(pd.read_parquet(sess_path, columns=["session_id"])["session_id"].unique())
+    ids = frame_ids(token)
     rng = np.random.default_rng(SEED)
     draw = rng.choice(len(ids), size=N_CANDIDATES, replace=False)
     sample = pd.DataFrame({"draw_rank": range(N_CANDIDATES), "session_id": [ids[i] for i in draw]})
     sample.to_csv(INTERIM / "sample_800.csv", index=False)
-    wanted = set(sample.session_id)
-    print(f"frame: {len(ids):,} sessions; drew {len(wanted)}")
+    print(f"frame: {len(ids):,} sessions; drew {len(sample)}")
+    extract(sample, token, INTERIM / "first_prompts.jsonl", batch=1)
 
-    # 2. Selective read of conversations.parquet
+
+def expand():
+    """Batches 2+ (DEVIATIONS.md 2026-12-12): remaining sessions, sorted, permuted with SEED + 1, in blocks
+    of 800. First prompts for all remaining sessions are extracted in one streaming pass."""
+    load_dotenv(ROOT / ".env")
+    token = os.environ["HF_TOKEN"]
+    ids = frame_ids(token)
+    b1 = set(pd.read_csv(INTERIM / "sample_800.csv").session_id)
+    remaining = sorted(set(ids) - b1)
+    perm = np.random.default_rng(SEED + 1).permutation(len(remaining))
+    order = [remaining[i] for i in perm]
+    sample = pd.DataFrame({"session_id": order})
+    sample["batch"] = 2 + sample.index // N_CANDIDATES
+    sample["draw_rank"] = sample.index % N_CANDIDATES
+    print(f"expansion frame: {len(order):,} sessions in {sample.batch.max() - 1} batches")
+    extract(sample, token, INTERIM / "first_prompts_expansion.jsonl", batch=None)
+
+
+def extract(sample, token, out_path, batch):
+    wanted = set(sample.session_id)
+    # Selective read of conversations.parquet
     fs = HfFileSystem(token=token)
     pf = pq.ParquetFile(fs.open(f"datasets/{HF_REPO}@{HF_REVISION}/conversations.parquet", "rb",
                                 block_size=16 * 2**20))
@@ -82,12 +105,15 @@ def main():
     # 3. First non-continuation user prompt per session
     prompts = prompts[~prompts.is_continuation.fillna(False).astype(bool)]
     first = prompts.sort_values("turn_number").groupby("session_id", as_index=False).first()
-    out = sample.merge(first, on="session_id", how="left").sort_values("draw_rank")
+    out = sample.merge(first, on="session_id", how="left")
+    if "batch" not in out:
+        out["batch"] = batch
+    out = out.sort_values(["batch", "draw_rank"])
     n_none = int(out.content.isna().sum())
-    with open(INTERIM / "first_prompts.jsonl", "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8") as f:
         for r in out.itertuples(index=False):
             f.write(json.dumps({
-                "draw_rank": r.draw_rank, "session_id": r.session_id,
+                "batch": int(r.batch), "draw_rank": int(r.draw_rank), "session_id": r.session_id,
                 "prompt": None if pd.isna(r.content) else r.content,
                 "turn_number": None if pd.isna(r.turn_number) else int(r.turn_number),
                 "dataset_language": None if pd.isna(r.language) else r.language,
@@ -99,4 +125,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    expand() if "--expand" in sys.argv else main()
