@@ -89,18 +89,18 @@ def pilot_gate():
 
 def main():
     note("driver started")
-    if not stage("screening", ["src/screen.py", "--workers", "4"]):
+    if not stage("screening", ["src/screen.py", "--workers", "3"]):
         return
     if not stage("re-brief with writer guard", ["src/rebrief.py"]):
         return
     if not stage("assign tasks", ["src/assign.py"]):
         return
-    if not stage("pilot (5 units, excluded from analyses)", ["src/generate.py", "--pilot", "--workers", "5"]):
+    if not stage("pilot (5 units, excluded from analyses)", ["src/generate.py", "--pilot", "--workers", "3"]):
         return
     if not pilot_gate():
         return
     for attempt in range(3):  # re-runs pick up units that failed
-        if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", "6"]):
+        if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", "3"]):
             return
     n_units = len(list((ROOT / "data/interim/units").glob("T*.json")))
     units = [json.load(open(p, encoding="utf-8")) for p in (ROOT / "data/interim/units").glob("T*.json")]
