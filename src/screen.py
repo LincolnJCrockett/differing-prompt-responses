@@ -86,7 +86,7 @@ def screen_one(c):
     if not F.length_ok(p):
         return out("2_length")
     rec["pii_flags"] = F.pii_flags(p)
-    if rec["pii_flags"]:  # criterion 5: flagged prompts are excluded (DEVIATIONS.md 2026-12-12T08:05Z)
+    if rec["pii_flags"]:  # criterion 5: flagged prompts are excluded (DEVIATIONS.md 2026-12-12T07:36Z)
         return out("5_personal_data_flag")
 
     r3 = llm.call(model=SCREEN_MODEL, system=P.SCREEN_SYSTEM, user=P.C3_TEMPLATE.format(prompt=p),
