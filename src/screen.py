@@ -3,8 +3,7 @@
 One record per candidate is appended to data/interim/screening.jsonl; candidates already recorded are skipped,
 so the script can be stopped and resumed. Batches are processed in order; after each batch the number of
 included prompts is counted, and the next batch is screened only if fewer than 320 have passed
-(DEVIATIONS.md 2026-12-12). Prompts with a personal-data flag are screened but marked pending until the
-author reviews them (criterion 5); they do not count toward the 320 until cleared.
+(DEVIATIONS.md 2026-12-12). Prompts with a personal-data flag are excluded (criterion 5).
 
 Usage: python src/screen.py [--workers 4] [--max-batches N]
 """
@@ -59,12 +58,9 @@ def pii_decisions():
 
 
 def status(rec, pii):
-    """included | pending_pii | excluded"""
-    if rec.get("excluded_at"):
+    """included | excluded. Personal-data-flagged prompts are excluded outright (no manual review)."""
+    if rec.get("excluded_at") or rec["pii_flags"]:
         return "excluded"
-    if rec["pii_flags"]:
-        d = pii.get(rec["session_id"])
-        return {"keep": "included", "exclude": "excluded"}.get(d, "pending_pii")
     return "included"
 
 
@@ -90,6 +86,8 @@ def screen_one(c):
     if not F.length_ok(p):
         return out("2_length")
     rec["pii_flags"] = F.pii_flags(p)
+    if rec["pii_flags"]:  # criterion 5: flagged prompts are excluded (DEVIATIONS.md 2026-12-12T08:05Z)
+        return out("5_personal_data_flag")
 
     r3 = llm.call(model=SCREEN_MODEL, system=P.SCREEN_SYSTEM, user=P.C3_TEMPLATE.format(prompt=p),
                   effort="medium", json_schema=P.C3_SCHEMA, tag={**tag, "check": "c3"})
