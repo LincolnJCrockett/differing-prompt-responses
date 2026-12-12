@@ -77,9 +77,12 @@ def call(*, model: str, system: str, user: str, effort: str, json_schema: dict |
             except json.JSONDecodeError:
                 data = None
             msg = (str(data.get("result", "")) if isinstance(data, dict) else "") + (proc.stderr or "")
-            if "usage limit" in msg.lower() or "limit reached" in msg.lower():
+            failed = proc.returncode != 0 or not isinstance(data, dict) or data.get("is_error")
+            # Only failed calls are checked: a successful reply may legitimately discuss rate limits.
+            if failed and any(s in msg.lower() for s in ("usage limit", "limit reached", "hit your limit",
+                                                         "rate_limit", "rate limit")):
                 raise UsageLimitError(msg[-500:])
-            if proc.returncode == 0 and isinstance(data, dict) and not data.get("is_error"):
+            if not failed:
                 structured = data.get("structured_output")
                 if json_schema is not None and structured is None:
                     last = "structured output missing"

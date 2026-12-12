@@ -150,7 +150,7 @@ def main():
                 except llm.UsageLimitError as e:
                     print(f"USAGE LIMIT reached; stopping. Re-run to resume. ({e})", flush=True)
                     ex.shutdown(cancel_futures=True)
-                    return
+                    sys.exit(75)
                 except Exception as e:  # recorded nowhere; candidate is retried on the next run
                     print(f"  error on {futs[fu]['session_id']}: {e}", flush=True)
                     continue

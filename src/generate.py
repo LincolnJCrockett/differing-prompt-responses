@@ -182,9 +182,13 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
-    if a.compile:
-        compile_dataset()
-    elif a.source_b:
-        run_source_b(a.workers)
-    else:
-        run(a.pilot, a.workers, a.limit)
+    try:
+        if a.compile:
+            compile_dataset()
+        elif a.source_b:
+            run_source_b(a.workers)
+        else:
+            run(a.pilot, a.workers, a.limit)
+    except llm.UsageLimitError as e:
+        print('USAGE LIMIT:', str(e)[:300], flush=True)
+        sys.exit(75)
