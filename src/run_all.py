@@ -4,6 +4,7 @@ results/STATUS.md current. Safe to re-run: every stage resumes.
 Stages: screen -> assign -> pilot (gate) -> generate -> compile -> judge -> analysis -> commit results.
 """
 import json
+import re
 import subprocess
 import sys
 import time
@@ -15,8 +16,15 @@ PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
 STATUS = ROOT / "results" / "STATUS.md"
 LOG = ROOT / "data" / "logs" / "run_all.log"
 USAGE_EXIT = 75
+
+
+def leaked(unit, arm):
+    """AI-written prompt mentions sandbox details that the human prompt does not."""
+    h = next(r["prompt"] for r in unit["responses"] if r["arm"] == "H")
+    return bool(LEAK.search(unit[f"arm_{arm}"]["prompt"])) and not LEAK.search(h)
 WAIT_S = 15 * 60
 MAX_WAIT_S = 14 * 3600
+LEAK = re.compile(r"dpr_|AppData|PowerShell|Windows 11|win32|not a git repo", re.I)
 lines = []
 
 
@@ -65,6 +73,11 @@ def pilot_gate():
     note(f"pilot: {len(units)} units, {len(resp)} worker responses; truncated {trunc:.0%}, refusals {refuse:.0%}, "
          f"models served {served}, median wall {secs[len(secs) // 2]:.0f}s, median output tokens "
          f"{out_tok[len(out_tok) // 2]}")
+    leaks = sum(leaked(u, a) for u in units for a in "AE")
+    note(f"pilot: AI-written prompts mentioning the writer's sandbox: {leaks}/{2 * len(units)}")
+    if leaks:
+        note("**pilot gate failed**: writer still leaks sandbox details; stopping for review")
+        return False
     if served != ["claude-sonnet-5-5"]:
         note("**pilot gate failed**: unexpected model served; stopping for review")
         return False
@@ -78,6 +91,8 @@ def main():
     note("driver started")
     if not stage("screening", ["src/screen.py", "--workers", "4"]):
         return
+    if not stage("re-brief with writer guard", ["src/rebrief.py"]):
+        return
     if not stage("assign tasks", ["src/assign.py"]):
         return
     if not stage("pilot (5 units, excluded from analyses)", ["src/generate.py", "--pilot", "--workers", "5"]):
@@ -88,7 +103,9 @@ def main():
         if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", "6"]):
             return
     n_units = len(list((ROOT / "data/interim/units").glob("T*.json")))
-    note(f"{n_units} of 300 task units complete")
+    units = [json.load(open(p, encoding="utf-8")) for p in (ROOT / "data/interim/units").glob("T*.json")]
+    leaks = sum(leaked(u, a) for u in units for a in "AE")
+    note(f"{n_units} of 300 task units complete; AI-written prompts mentioning the writer's sandbox: {leaks}")
     stage("compile dataset", ["src/generate.py", "--compile"])
     stage("zero-shot judge (S1c)", ["src/judge.py"])
     if stage("analysis", ["src/analysis/run_analysis.py"]):

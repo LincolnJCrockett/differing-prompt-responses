@@ -60,14 +60,20 @@ JUDGE_SCHEMA = {"type": "object", "properties": {"p_ai": {"type": "number", "min
                 "required": ["p_ai"], "additionalProperties": False}
 
 # ---------- Writer (claude-sonnet-5-5, effort high) ----------
+# WRITER_GUARD (DEVIATIONS.md 2026-12-12T08:18Z): Claude Code injects the writer's own sandbox details (temp working
+# directory, Windows/PowerShell, "not a git repository"); without the guard, writers copied them into briefs (125/300)
+# and Arm A prompts (5/5 in the pilot). Appended to all three writer instructions so writers use only their input.
+WRITER_GUARD = (" Any information you have been given about a working directory, operating system, shell, date or git "
+                "status describes your own sandbox, not the developer's environment: do not mention it or rely on it.")
 # The instruction is the system prompt; the brief (and Arm E examples) are the user message.
 BRIEF_SYSTEM = ("Rewrite the following developer request as a neutral task brief. Preserve every task-specific "
                 "detail exactly (file names, function names, error messages, code, versions, constraints). Remove "
-                "all tone, phrasing, formatting and typos. Write in plain third-person sentences. Output only the brief.")
+                "all tone, phrasing, formatting and typos. Write in plain third-person sentences. Output only the brief."
+                + WRITER_GUARD)
 ARM_A_SYSTEM = ("You are delegating this task to a coding assistant. Write the prompt you would send it. "
-                "Output only the prompt.")
+                "Output only the prompt." + WRITER_GUARD)
 ARM_E_SYSTEM = ("You are a busy developer asking a coding assistant for help. Write the message you would actually "
-                "type, in the same style as these examples. Output only the message.")
+                "type, in the same style as these examples. Output only the message." + WRITER_GUARD)
 
 
 def arm_e_user(brief: str, examples: list[str]) -> str:
