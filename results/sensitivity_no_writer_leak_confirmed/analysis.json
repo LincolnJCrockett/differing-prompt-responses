@@ -1,0 +1,282 @@
+{
+ "n_tasks_generated": 292,
+ "n_permutations": 1000,
+ "n_bootstrap": 10000,
+ "same_task_yes_rate": {
+  "A": 0.565068493150685,
+  "E": 0.4965753424657534,
+  "L": 0.7431506849315068
+ },
+ "refusals": 0,
+ "truncated_by_arm": {
+  "A": 0.0,
+  "E": 0.0,
+  "H": 0.0,
+  "L": 0.0
+ },
+ "manipulation_check": {
+  "paired_accuracy": 0.9939393939393939,
+  "ci95": [
+   0.9818181818181818,
+   1.0
+  ],
+  "n_tasks": 165,
+  "auc": 0.993939393939394,
+  "passed": true
+ },
+ "primary": {
+  "paired_accuracy": 0.9757575757575757,
+  "ci95": [
+   0.9515151515151515,
+   0.9939393939393939
+  ],
+  "n_tasks": 165,
+  "auc": 0.8853719008264462,
+  "perm_p": 0.000999000999000999,
+  "H1_supported": true
+ },
+ "S1": {
+  "a_handcrafted": {
+   "paired_accuracy": 0.8181818181818182,
+   "ci95": [
+    0.7575757575757576,
+    0.8727272727272727
+   ],
+   "n_tasks": 165,
+   "auc": 0.7241046831955922,
+   "perm_p": 0.000999000999000999,
+   "perm_p_holm": 0.002997002997002997
+  },
+  "b_embeddings": {
+   "paired_accuracy": 0.9151515151515152,
+   "ci95": [
+    0.8666666666666667,
+    0.9575757575757575
+   ],
+   "n_tasks": 165,
+   "auc": 0.8324701561065198,
+   "perm_p": 0.000999000999000999,
+   "perm_p_holm": 0.002997002997002997
+  },
+  "c_zero_shot_judge": {
+   "paired_accuracy": 0.7575757575757576,
+   "ci95": [
+    0.6909090909090909,
+    0.8181818181818182
+   ],
+   "n_tasks": 165,
+   "auc": 0.673186409550046,
+   "perm_p": 0.000999000999000999,
+   "perm_p_holm": 0.002997002997002997
+  }
+ },
+ "S2": {
+  "i_prompt_covariates_only": {
+   "paired_accuracy": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n_tasks": 165,
+   "auc": 0.9970247933884296
+  },
+  "ii_matched_subset": {
+   "n_tasks": 2,
+   "note": "too few matched tasks"
+  },
+  "iii_markdown_stripped": {
+   "paired_accuracy": 0.9757575757575757,
+   "ci95": [
+    0.9515151515151515,
+    0.9939393939393939
+   ],
+   "n_tasks": 165,
+   "auc": 0.8855188246097339
+  },
+  "H2_supported": false
+ },
+ "S3": {
+  "transfer_HA_to_HE": {
+   "paired_accuracy": 0.7793103448275862,
+   "ci95": [
+    0.7103448275862069,
+    0.8413793103448276
+   ],
+   "n_tasks": 145,
+   "auc": 0.6303923900118906,
+   "H3_supported": false
+  },
+  "retrained_HE": {
+   "paired_accuracy": 0.7655172413793103,
+   "ci95": [
+    0.696551724137931,
+    0.8344827586206897
+   ],
+   "n_tasks": 145,
+   "auc": 0.6298335315101071
+  }
+ },
+ "S4": {
+  "note": "Source B responses not yet available"
+ },
+ "sensitivity": {
+  "exclude_binoculars_flagged": {
+   "note": "Binoculars scores not yet computed"
+  },
+  "exclude_truncated": {
+   "paired_accuracy": 0.9757575757575757,
+   "ci95": [
+    0.9515151515151515,
+    0.9939393939393939
+   ],
+   "n_tasks": 165,
+   "auc": 0.8853719008264462
+  },
+  "one_sample_per_prompt": {
+   "paired_accuracy": 0.9454545454545454,
+   "ci95": [
+    0.9090909090909091,
+    0.9757575757575757
+   ],
+   "n_tasks": 165,
+   "auc": 0.871919191919192
+  }
+ },
+ "exploratory": {
+  "top_ngrams_ai_prompt": [
+   "and",
+   "the",
+   "run",
+   "or",
+   "haven",
+   "report",
+   "ll",
+   "read",
+   "parameter",
+   "no",
+   "select",
+   "file",
+   "existing",
+   "read only",
+   "only",
+   "tools",
+   "expect",
+   "this session",
+   "rg",
+   "would",
+   "session",
+   "fullname",
+   "models",
+   "any",
+   "invoke",
+   "commands",
+   "files",
+   "pattern",
+   "select string",
+   "the repo"
+  ],
+  "top_ngrams_human_prompt": [
+   "you",
+   "can",
+   "can see",
+   "main",
+   "see",
+   "see your",
+   "if you",
+   "return",
+   "your",
+   "main head",
+   "result",
+   "from here",
+   "value",
+   "pr",
+   "branch",
+   "if",
+   "python",
+   "we",
+   "import",
+   "kind",
+   "here",
+   "on",
+   "the branch",
+   "id",
+   "repo so",
+   "os",
+   "so this",
+   "cli",
+   "can tell",
+   "commit"
+  ],
+  "feature_means_by_arm": {
+   "words": {
+    "A": 640.888,
+    "H": 511.536
+   },
+   "code_blocks": {
+    "A": 2.476,
+    "H": 2.506
+   },
+   "code_char_share": {
+    "A": 0.286,
+    "H": 0.371
+   },
+   "headers": {
+    "A": 3.897,
+    "H": 2.536
+   },
+   "bullets": {
+    "A": 11.3,
+    "H": 7.873
+   },
+   "questions_outside_code": {
+    "A": 1.136,
+    "H": 0.785
+   },
+   "assumption_statement": {
+    "A": 0.615,
+    "H": 0.803
+   },
+   "restates_request": {
+    "A": 0.0,
+    "H": 0.012
+   },
+   "comment_lines": {
+    "A": 2.839,
+    "H": 3.315
+   },
+   "apology_or_hedge": {
+    "A": 0.13,
+    "H": 0.076
+   }
+  },
+  "early_detection": {
+   "first_25pct": {
+    "paired_accuracy": 0.9575757575757575,
+    "ci95": [
+     0.9212121212121213,
+     0.9878787878787879
+    ],
+    "n_tasks": 165,
+    "auc": 0.930238751147842
+   },
+   "first_50pct": {
+    "paired_accuracy": 0.9575757575757575,
+    "ci95": [
+     0.9272727272727272,
+     0.9878787878787879
+    ],
+    "n_tasks": 165,
+    "auc": 0.8918181818181817
+   },
+   "first_75pct": {
+    "paired_accuracy": 0.9666666666666667,
+    "ci95": [
+     0.9393939393939394,
+     0.990909090909091
+    ],
+    "n_tasks": 165,
+    "auc": 0.8682920110192838
+   }
+  }
+ }
+}

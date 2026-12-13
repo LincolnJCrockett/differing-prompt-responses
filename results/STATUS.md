@@ -64,3 +64,4 @@
 - 2026-12-13 14:07 UTC: arm L: H vs L paired accuracy 0.896 (matched only: 0.9056603773584906)
 - 2026-12-13 14:07 UTC: arm L units complete: 298
 - 2026-12-13 14:07 UTC: driver finished; waiting on: Source B prompts (author), Binoculars scores, Pangram check, spot-checks
+- 2026-12-13 18:40 UTC: writer-leak sensitivity (full analysis): primary paired accuracy 0.976 [0.952, 0.994], n = 165 excluding the 6 confirmed leak tasks; 0.987 [0.968, 1.000], n = 157 excluding all 23 flagged tasks; H1 supported in both. Redacted release copy written to data/release/ (src/redact.py).
