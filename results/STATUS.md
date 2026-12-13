@@ -1,32 +1,65 @@
-# Run status (written 2026-12-12 ~08:30 UTC)
+# Run status
 
-## Summary: the overnight run did not finish. No responses for the main study exist yet.
-
-**Stopped by Claude Code because the PC ran out of memory.** The driver was stopped automatically when free RAM fell
-below ~1 GB of 7.4 GB (Chrome open, plus up to 6 parallel Claude Code processes). Claude did not restart it,
-because restarting while memory is short could just repeat the problem. Parallel calls are now 3 instead of 6.
-
-## What is done
-- **Screening is complete.** 2,400 candidates (3 batches) gave 479 included prompts; the expansion rule worked as
-  registered. Exclusion counts are in `data/logs/screen_run.log`.
-- **The pilot caught a serious problem, and it is fixed.** Claude Code's injected environment block (temp folder,
-  Windows/PowerShell, "not a git repository") reached the *writers*. They copied it into **125/300 briefs** and
-  **5/5 pilot Arm A prompts**. That would have handed the classifier a harness artifact instead of an authorship
-  signal. Claude stopped generation before any main unit was completed, and added one guard sentence to the brief,
-  Arm A and Arm E instructions (see `DEVIATIONS.md`, 08:18Z entry). **Please review this change; it was made while
-  you slept.** In a test it cut leaks from 174 to 1 of the same 408 briefs.
-- **Re-briefing is 408/535 done.** It resumes from where it stopped.
-
-## To restart (from the project folder, ideally with Chrome closed)
-Run it in your own terminal so Claude Code's memory monitor can't stop it:
-
-    .venv\Scripts\python src\run_all.py
-
-Every stage resumes. Progress is written to this file; details are in `data/logs/run_all.log`.
-Estimated time at 3 parallel calls: ~15 min re-brief, ~5 min pilot, then ~6–8 h for 300 task units, plus judge and analysis.
-
-## Still waiting on you
-1. Review the writer-guard deviation.
-2. Source B: after `assign` runs, write 40 prompts from `data/source_b/BRIEFS_FOR_AUTHOR.md`.
-3. Spot-checks: `src/spotcheck.py` writes the 30-item CSVs to `data/spotcheck/`.
-4. Binoculars (Colab GPU, `src/binoculars_colab.py`) and the 50-prompt Pangram check.
+- 2026-12-13 06:34 UTC: driver started
+- 2026-12-13 06:34 UTC: start **screening**
+- 2026-12-13 06:34 UTC: done **screening**
+- 2026-12-13 06:34 UTC: start **re-brief with writer guard**
+- 2026-12-13 06:34 UTC: done **re-brief with writer guard**
+- 2026-12-13 06:34 UTC: start **assign tasks**
+- 2026-12-13 06:34 UTC: done **assign tasks**
+- 2026-12-13 06:34 UTC: start **pilot (5 units, excluded from analyses)**
+- 2026-12-13 06:34 UTC: done **pilot (5 units, excluded from analyses)**
+- 2026-12-13 06:34 UTC: pilot: 5 units, 30 worker responses; truncated 0%, refusals 0%, models served ['claude-sonnet-5-5'], median wall 11s, median output tokens 1218
+- 2026-12-13 06:34 UTC: pilot: AI-written prompts mentioning the writer's sandbox: 0/10
+- 2026-12-13 06:34 UTC: start **generate units (pass 1)**
+- 2026-12-13 06:43 UTC: usage limit during generate units (pass 1); waiting 15 min, then resuming
+- 2026-12-13 06:58 UTC: start **generate units (pass 1)**
+- 2026-12-13 06:58 UTC: usage limit during generate units (pass 1); waiting 15 min, then resuming
+- 2026-12-13 07:13 UTC: start **generate units (pass 1)**
+- 2026-12-13 07:13 UTC: usage limit during generate units (pass 1); waiting 15 min, then resuming
+- 2026-12-13 07:28 UTC: start **generate units (pass 1)**
+- 2026-12-13 07:28 UTC: usage limit during generate units (pass 1); waiting 15 min, then resuming
+- 2026-12-13 07:43 UTC: start **generate units (pass 1)**
+- 2026-12-13 08:25 UTC: done **generate units (pass 1)**
+- 2026-12-13 08:25 UTC: start **generate units (pass 2)**
+- 2026-12-13 09:07 UTC: done **generate units (pass 2)**
+- 2026-12-13 09:07 UTC: start **generate units (pass 3)**
+- 2026-12-13 09:52 UTC: done **generate units (pass 3)**
+- 2026-12-13 09:52 UTC: start **arm L (pass 1)**
+- 2026-12-13 10:16 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 10:31 UTC: start **arm L (pass 1)**
+- 2026-12-13 10:31 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 10:46 UTC: start **arm L (pass 1)**
+- 2026-12-13 10:46 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 11:01 UTC: start **arm L (pass 1)**
+- 2026-12-13 11:01 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 11:16 UTC: start **arm L (pass 1)**
+- 2026-12-13 11:16 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 11:31 UTC: start **arm L (pass 1)**
+- 2026-12-13 11:32 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 11:47 UTC: start **arm L (pass 1)**
+- 2026-12-13 11:47 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 12:02 UTC: start **arm L (pass 1)**
+- 2026-12-13 12:02 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 12:17 UTC: start **arm L (pass 1)**
+- 2026-12-13 12:17 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 12:32 UTC: start **arm L (pass 1)**
+- 2026-12-13 12:32 UTC: usage limit during arm L (pass 1); waiting 15 min, then resuming
+- 2026-12-13 12:47 UTC: start **arm L (pass 1)**
+- 2026-12-13 13:12 UTC: done **arm L (pass 1)**
+- 2026-12-13 13:12 UTC: start **arm L (pass 2)**
+- 2026-12-13 13:12 UTC: done **arm L (pass 2)**
+- 2026-12-13 13:12 UTC: start **second same-task judge (Opus 5.5)**
+- 2026-12-13 13:31 UTC: done **second same-task judge (Opus 5.5)**
+- 2026-12-13 13:31 UTC: 298 of 300 task units complete; AI-written prompts mentioning the writer's sandbox: 23
+- 2026-12-13 13:31 UTC: start **compile dataset**
+- 2026-12-13 13:31 UTC: done **compile dataset**
+- 2026-12-13 13:31 UTC: start **zero-shot judge (S1c)**
+- 2026-12-13 13:44 UTC: done **zero-shot judge (S1c)**
+- 2026-12-13 13:44 UTC: start **analysis**
+- 2026-12-13 13:50 UTC: done **analysis**
+- 2026-12-13 13:50 UTC: manipulation check AUC 0.994 (pass); primary paired accuracy 0.970, 95% CI [0.940, 0.994], permutation p 0.0010, n = 166 tasks -> H1 SUPPORTED
+- 2026-12-13 13:50 UTC: start **exploratory analyses (Arm L, Opus filter)**
+- 2026-12-13 14:07 UTC: done **exploratory analyses (Arm L, Opus filter)**
+- 2026-12-13 14:07 UTC: arm L: H vs L paired accuracy 0.896 (matched only: 0.9056603773584906)
+- 2026-12-13 14:07 UTC: arm L units complete: 298

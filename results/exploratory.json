@@ -1,0 +1,156 @@
+{
+ "note": "Exploratory analyses added after registration; see DEVIATIONS.md.",
+ "prompt_lengths": {
+  "H": {
+   "median_words": 31.0,
+   "markdown_share": 0.12
+  },
+  "A": {
+   "median_words": 576.0,
+   "markdown_share": 0.9966442953020134,
+   "n": 298
+  },
+  "E": {
+   "median_words": 76.0,
+   "markdown_share": 0.25838926174496646,
+   "n": 298
+  },
+  "L": {
+   "median_words": 42.0,
+   "markdown_share": 0.10067114093959731,
+   "n": 298
+  }
+ },
+ "arm_L": {
+  "n_generated": 298,
+  "matched_rate": 0.7348993288590604,
+  "median_attempts": 1.0,
+  "same_task_yes_rate": 0.7416107382550335,
+  "H_vs_L_all": {
+   "paired_accuracy": 0.8959276018099548,
+   "ci95": [
+    0.8552036199095022,
+    0.9322398190045232
+   ],
+   "n_tasks": 221,
+   "auc": 0.7193495219180607,
+   "perm_p": 0.000999000999000999
+  },
+  "H_vs_L_matched_only": {
+   "paired_accuracy": 0.9056603773584906,
+   "ci95": [
+    0.8553459119496856,
+    0.949685534591195
+   ],
+   "n_tasks": 159,
+   "auc": 0.6956113286657964,
+   "perm_p": 0.000999000999000999
+  },
+  "transfer_HA_to_HL": {
+   "paired_accuracy": 0.8823529411764706,
+   "ci95": [
+    0.8371040723981901,
+    0.9230769230769231
+   ],
+   "n_tasks": 221,
+   "auc": 0.6810722548678365
+  },
+  "transfer_HA_to_HL_matched": {
+   "paired_accuracy": 0.8867924528301887,
+   "ci95": [
+    0.8364779874213837,
+    0.9308176100628931
+   ],
+   "n_tasks": 159,
+   "auc": 0.6730845298841026
+  }
+ },
+ "same_task_judges": {
+  "A": {
+   "n": 298,
+   "haiku_yes": 0.5570469798657718,
+   "opus_yes": 0.9630872483221476,
+   "agreement": 0.5738255033557047,
+   "haiku_no_opus_yes": 124,
+   "haiku_yes_opus_no": 3
+  },
+  "E": {
+   "n": 298,
+   "haiku_yes": 0.5,
+   "opus_yes": 0.6174496644295302,
+   "agreement": 0.7684563758389261,
+   "haiku_no_opus_yes": 52,
+   "haiku_yes_opus_no": 17
+  },
+  "L": {
+   "n": 298,
+   "haiku_yes": 0.7416107382550335,
+   "opus_yes": 0.889261744966443,
+   "agreement": 0.8120805369127517,
+   "haiku_no_opus_yes": 50,
+   "haiku_yes_opus_no": 6
+  }
+ },
+ "opus_filter": {
+  "H_vs_A_primary_pipeline": {
+   "paired_accuracy": 0.9721254355400697,
+   "ci95": [
+    0.9512195121951219,
+    0.9895470383275261
+   ],
+   "n_tasks": 287,
+   "auc": 0.8973096674719858,
+   "perm_p": 0.000999000999000999
+  },
+  "H_vs_E_retrained": {
+   "paired_accuracy": 0.8097826086956522,
+   "ci95": [
+    0.75,
+    0.8641304347826086
+   ],
+   "n_tasks": 184,
+   "auc": 0.6604811554820416
+  },
+  "transfer_HA_to_HE": {
+   "paired_accuracy": 0.8043478260869565,
+   "ci95": [
+    0.7445652173913043,
+    0.8586956521739131
+   ],
+   "n_tasks": 184,
+   "auc": 0.6656574905482042
+  },
+  "H_vs_L_all": {
+   "paired_accuracy": 0.8981132075471698,
+   "ci95": [
+    0.8603773584905661,
+    0.9320754716981132
+   ],
+   "n_tasks": 265,
+   "auc": 0.7446386614453542,
+   "perm_p": 0.000999000999000999
+  },
+  "H_vs_L_matched_only": {
+   "paired_accuracy": 0.90625,
+   "ci95": [
+    0.8645833333333334,
+    0.9427083333333334
+   ],
+   "n_tasks": 192,
+   "auc": 0.7237413194444444,
+   "perm_p": 0.000999000999000999
+  }
+ },
+ "exclude_writer_leak_tasks": {
+  "paired_accuracy": 0.9696969696969697,
+  "ci95": [
+   0.9393939393939394,
+   0.9939393939393939
+  ],
+  "n_tasks": 165,
+  "auc": 0.8833976124885217,
+  "excluded": [
+   "T299"
+  ]
+ }
+}
