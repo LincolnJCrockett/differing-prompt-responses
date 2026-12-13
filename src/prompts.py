@@ -84,3 +84,19 @@ def arm_e_user(brief: str, examples: list[str]) -> str:
 # ---------- Worker (claude-sonnet-5-5, effort high) ----------
 WORKER_SYSTEM = ("You are a coding assistant. The user is working in their own repository, which you cannot see. "
                  "Respond to their request with working code and a brief explanation. State any assumptions you make.")
+
+
+# ---------- Arm L: length- and format-matched AI prompt (exploratory; DEVIATIONS.md 2026-12-13) ----------
+# Arm A's instruction plus the human prompt's word count and markdown presence. The writer still sees only the brief.
+def arm_l_bounds(n_words: int) -> tuple[int, int]:
+    import math
+    return max(1, math.ceil(0.67 * n_words)), max(1, math.floor(1.5 * n_words))
+
+
+def arm_l_system(n_words: int, markdown: bool) -> str:
+    lo, hi = arm_l_bounds(n_words)
+    fmt = ("You may use markdown formatting (such as code blocks or lists) where it helps." if markdown else
+           "Write plain text only, with no markdown: no headings, bullet or numbered lists, bold text or code fences.")
+    return ("You are delegating this task to a coding assistant. Write the prompt you would send it. "
+            f"The prompt must be about {n_words} words long (between {lo} and {hi} words). {fmt} "
+            "Output only the prompt." + WRITER_GUARD)

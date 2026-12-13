@@ -21,7 +21,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import llm  # noqa: E402
 import prompts as P  # noqa: E402
-from config import DATA, INTERIM, SCREEN_MODEL, SEED, WORKER_MODEL  # noqa: E402
+from config import DATA, EXCLUDED_TASKS, INTERIM, SCREEN_MODEL, SEED, WORKER_MODEL  # noqa: E402
 
 DATASET = DATA / "dataset"
 UNITS = INTERIM / "units"
@@ -105,7 +105,7 @@ def load_tasks(pilot):
                 for i, r in enumerate(jl(INTERIM / "pilot.jsonl"))]
     hp = {r["task_id"]: r for r in jl(DATASET / "human_prompts.jsonl")}
     return [{"id": b["task_id"], "task_index": b["task_index"], "prompt": hp[b["task_id"]]["prompt"],
-             "brief": b["brief"]} for b in jl(DATASET / "briefs.jsonl")]
+             "brief": b["brief"]} for b in jl(DATASET / "briefs.jsonl") if b["task_id"] not in EXCLUDED_TASKS]
 
 
 def run(pilot, workers, limit):
@@ -161,6 +161,20 @@ def compile_dataset():
                                      "fewshot_ids": g.get("fewshot_ids"), "call_id": g["call_id"], "utc": g["utc"],
                                      "models_served": g["models_served"], "stop_reason": g["stop_reason"]},
                                     ensure_ascii=False) + "\n")
+            for r in u["responses"]:
+                fr.write(json.dumps({"task_id": u["task_id"], "source": "A", **r}, ensure_ascii=False) + "\n")
+        # Exploratory Arm L (src/arm_l.py); only for tasks whose main unit exists.
+        main_ids = {u["task_id"] for u in units}
+        for p in sorted((INTERIM / "arm_l").glob("T*.json")) if (INTERIM / "arm_l").exists() else []:
+            u = json.load(open(p, encoding="utf-8"))
+            if u["task_id"] not in main_ids:
+                continue
+            g = u["arm_L"]
+            fp.write(json.dumps({"task_id": u["task_id"], "arm": "L", "prompt": g["prompt"],
+                                 "same_task_with_H": u["same_task_HL"]["answer"], "matched": g["matched"],
+                                 "target_words": g["target_words"], "n_attempts": len(g["attempts"]),
+                                 "call_id": g["call_id"], "utc": g["utc"], "models_served": g["models_served"],
+                                 "stop_reason": g["stop_reason"]}, ensure_ascii=False) + "\n")
             for r in u["responses"]:
                 fr.write(json.dumps({"task_id": u["task_id"], "source": "A", **r}, ensure_ascii=False) + "\n")
         for p in sorted(B_UNITS.glob("T*.json")) if B_UNITS.exists() else []:

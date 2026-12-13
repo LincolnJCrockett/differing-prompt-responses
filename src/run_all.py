@@ -104,6 +104,11 @@ def main():
     for attempt in range(3):  # re-runs pick up units that failed
         if not stage(f"generate units (pass {attempt + 1})", ["src/generate.py", "--workers", W]):
             return
+    for attempt in range(2):  # exploratory Arm L (DEVIATIONS.md 2026-12-13)
+        if not stage(f"arm L (pass {attempt + 1})", ["src/arm_l.py", "--workers", W]):
+            return
+    if not stage("second same-task judge (Opus 5.5)", ["src/same_task_opus.py", "--workers", W]):
+        return
     n_units = len(list((ROOT / "data/interim/units").glob("T*.json")))
     units = [json.load(open(p, encoding="utf-8")) for p in (ROOT / "data/interim/units").glob("T*.json")]
     leaks = sum(leaked(u, a) for u in units for a in "AE")
@@ -117,8 +122,15 @@ def main():
              f"primary paired accuracy {p['paired_accuracy']:.3f}, 95% CI [{p['ci95'][0]:.3f}, {p['ci95'][1]:.3f}], "
              f"permutation p {p['perm_p']:.4f}, n = {p['n_tasks']} tasks -> H1 "
              f"{'SUPPORTED' if p['H1_supported'] else 'NOT supported'}")
+    if stage("exploratory analyses (Arm L, Opus filter)", ["src/analysis/run_exploratory.py"]):
+        X = json.load(open(ROOT / "results/exploratory.json", encoding="utf-8"))
+        if "arm_L" in X and "ci95" in X["arm_L"]["H_vs_L_all"]:
+            note(f"arm L: H vs L paired accuracy {X['arm_L']['H_vs_L_all']['paired_accuracy']:.3f} "
+                 f"(matched only: {X['arm_L']['H_vs_L_matched_only'].get('paired_accuracy', 'n/a')})")
+    n_l = len(list((ROOT / "data/interim/arm_l").glob("T*.json")))
+    note(f"arm L units complete: {n_l}")
     subprocess.run(["git", "add", "results"], cwd=ROOT)
-    subprocess.run(["git", "commit", "-q", "-m", "Overnight run: results and status\n\n"
+    subprocess.run(["git", "commit", "-q", "-m", "Overnight run: results, exploratory analyses and status\n\n"
                     "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], cwd=ROOT)
     subprocess.run(["git", "push", "-q"], cwd=ROOT)
     note("driver finished; waiting on: Source B prompts (author), Binoculars scores, Pangram check, spot-checks")

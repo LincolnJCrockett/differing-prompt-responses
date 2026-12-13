@@ -21,3 +21,7 @@ MIN_WORDS, MAX_WORDS = 8, 400
 
 WORKER_MODEL = "claude-sonnet-5-5"
 SCREEN_MODEL = "claude-haiku-5-5"
+
+# Added after registration (see DEVIATIONS.md):
+JUDGE2_MODEL = "claude-opus-5-5"   # second same-task judge, all AI arms (2026-12-13, exploratory)
+EXCLUDED_TASKS = {"T072"}          # worker output exceeds the 16k-token CLI limit; cannot complete (2026-12-13)
