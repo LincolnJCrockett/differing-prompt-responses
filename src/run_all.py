@@ -89,7 +89,15 @@ def pilot_gate():
     return True
 
 
+def keep_awake():
+    """Ask Windows not to sleep while this process runs (ES_CONTINUOUS | ES_SYSTEM_REQUIRED); released on exit."""
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
+
+
 def main():
+    keep_awake()
     note("driver started")
     if not stage("screening", ["src/screen.py", "--workers", W]):
         return
