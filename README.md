@@ -1,6 +1,6 @@
 # Do model outputs carry a signature of who wrote the prompt?
 
-Experiment for the Apart Research "Rogue AI: Early Warning & Attribution" hackathon (Dec 2026).
+Pre-registered experiment (Dec 2026).
 
 - `preregistration_prompt_authorship.md`: pre-registered plan (v1.1)
 - `REGISTRATION.md`: commit hash and time of registration

@@ -1,7 +1,6 @@
 # Pre-registration: Do Model Outputs Carry a Signature of Who Wrote the Prompt?
 
 **Author:** Lincoln Crockett (The University of Chicago)
-**Event:** Apart Research — Rogue AI: Early Warning & Attribution Hackathon (Dec 11–13, 2026), Track 3: Attribute (with Track 2 data release)
 **Version:** 1.1, revised 2026-12-12 (v1.0 drafted 2026-12-11)
 **Status:** Registered before any prompt or response data was generated. The registered version is the first git commit containing v1.1 of this file; its hash and UTC time are recorded in `REGISTRATION.md` (a file cannot contain its own commit hash). Any later change follows §14.
 
@@ -17,9 +16,9 @@
 
 ## 1. Background and motivation
 
-When an AI agent appears in an incident, responders need to know whether a human is steering it. The sprint overview notes that AI-text detectors cannot answer this, because the agent's output is always AI-written. This study asks a different question: whether the *instruction upstream* of the output — human-written or AI-written — leaves a detectable trace in what the agent produces.
+When an AI agent appears in an incident, responders need to know whether a human is steering it. AI-text detectors cannot answer this, because the agent's output is always AI-written. This study asks a different question: whether the *instruction upstream* of the output — human-written or AI-written — leaves a detectable trace in what the agent produces.
 
-The two conditions are laboratory stand-ins for two under-served actor types in the sprint taxonomy: an agent directly instructed by a human (type 5, minus the malicious intent), and an agent instructed by another agent (type 1, minus the rogue intent). The study varies only who authored the instruction; it does not model intent.
+The two conditions are laboratory stand-ins for two under-served kinds of actor: an agent directly instructed by a human, and an agent instructed by another agent. The study varies only who authored the instruction; it does not model intent.
 
 ## 2. Research question
 
@@ -199,7 +198,7 @@ Any change to this plan made after generation begins is logged with a timestamp 
 ## 15. Ethics, data handling and release
 
 - Use SWE-chat under its access conditions and licence. Do not redistribute raw prompts beyond what the licence permits; release generated prompts/responses and derived features.
-- Data release (JSONL, one record per response) includes: id, UTC timestamp, source, arm, task_id, actor-type label (H → type 5 stand-in; A → type 1 stand-in; E → type 1 evasive variant), confidence (1.0, by design), earliest point a defender could see it (the first agent-authored output), and sensor (text classifier on agent-authored artefacts). Every file carries the BIG-bench canary string.
+- Data release (JSONL, one record per response) includes: id, UTC timestamp, source, arm, task_id, actor-type label (H → human-instructed agent; A → agent-instructed agent; E → agent-instructed agent, evasive variant), confidence (1.0, by design), earliest point a defender could see it (the first agent-authored output), and sensor (text classifier on agent-authored artefacts). Every file carries the BIG-bench canary string.
 - Detailed feature importances and trained classifiers are shared with organisers only; the public report gives aggregate results. Repository stays private until the infohazard review clears.
 - Pre-existing code (if any) is marked as such.
 
