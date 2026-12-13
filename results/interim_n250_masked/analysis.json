@@ -29,7 +29,7 @@
    1.0
   ],
   "n_tasks": 145,
-  "auc": 0.8864090368608799,
+  "auc": 0.8907372175980974,
   "perm_p": 0.000999000999000999,
   "H1_supported": true
  },
@@ -37,11 +37,11 @@
   "a_handcrafted": {
    "paired_accuracy": 0.8068965517241379,
    "ci95": [
-    0.7379310344827587,
+    0.7448275862068966,
     0.8689655172413793
    ],
    "n_tasks": 145,
-   "auc": 0.7184661117717003,
+   "auc": 0.7200000000000001,
    "perm_p": 0.000999000999000999,
    "perm_p_holm": 0.000999000999000999
   }
@@ -67,29 +67,29 @@
     1.0
    ],
    "n_tasks": 145,
-   "auc": 0.8862901307966706
+   "auc": 0.8905469678953628
   },
   "H2_supported": false
  },
  "S3": {
   "transfer_HA_to_HE": {
-   "paired_accuracy": 0.7954545454545454,
+   "paired_accuracy": 0.8181818181818182,
    "ci95": [
-    0.7272727272727273,
-    0.8636363636363636
+    0.75,
+    0.8787878787878788
    ],
    "n_tasks": 132,
-   "auc": 0.6393049816345272,
+   "auc": 0.6407684802571166,
    "H3_supported": false
   },
   "retrained_HE": {
-   "paired_accuracy": 0.7727272727272727,
+   "paired_accuracy": 0.7803030303030303,
    "ci95": [
-    0.696969696969697,
-    0.8409090909090909
+    0.7045454545454546,
+    0.8484848484848485
    ],
    "n_tasks": 132,
-   "auc": 0.6366505968778696
+   "auc": 0.637568870523416
   }
  },
  "S4": {
@@ -106,16 +106,16 @@
     1.0
    ],
    "n_tasks": 145,
-   "auc": 0.8864090368608799
+   "auc": 0.8907372175980974
   },
   "one_sample_per_prompt": {
-   "paired_accuracy": 0.9482758620689655,
+   "paired_accuracy": 0.9551724137931035,
    "ci95": [
-    0.9103448275862069,
-    0.9793103448275862
+    0.9206896551724137,
+    0.9862068965517241
    ],
    "n_tasks": 145,
-   "auc": 0.8715101070154577
+   "auc": 0.8736028537455409
   }
  },
  "exploratory": {
@@ -125,76 +125,76 @@
    "or",
    "run",
    "report",
-   "haven",
    "read",
+   "haven",
    "ll",
    "parameter",
    "no",
    "read only",
    "only",
-   "fullname",
-   "pattern",
    "tools",
-   "file",
    "session",
+   "files",
+   "this session",
    "models",
    "rg",
-   "this session",
-   "recurse",
-   "files",
+   "node_modules",
    "existing",
-   "any",
-   "invoke",
    "commands",
-   "verified",
+   "any",
    "the repo",
+   "verified",
    "no file",
-   "would"
+   "invoke",
+   "would",
+   "file",
+   "expect",
+   "parameter name"
   ],
   "top_ngrams_human_prompt": [
-   "you",
    "main",
+   "you",
    "can",
    "can see",
    "see",
    "see your",
    "main head",
    "if you",
-   "value",
    "return",
+   "value",
    "from here",
-   "your",
    "pr",
+   "your",
+   "branch",
    "result",
    "kind",
-   "branch",
-   "here",
    "string",
-   "cli",
-   "if",
    "on",
+   "cli",
+   "here",
+   "if",
+   "we",
    "border",
    "server",
-   "we",
+   "commit",
    "time",
    "this is",
    "so this",
-   "commit",
-   "want",
-   "you want"
+   "env",
+   "the branch"
   ],
   "feature_means_by_arm": {
    "words": {
-    "A": 644.807,
-    "H": 511.393
+    "A": 638.624,
+    "H": 509.1
    },
    "code_blocks": {
     "A": 2.528,
     "H": 2.5
    },
    "code_char_share": {
-    "A": 0.284,
-    "H": 0.363
+    "A": 0.274,
+    "H": 0.358
    },
    "headers": {
     "A": 3.928,
@@ -217,8 +217,8 @@
     "H": 0.014
    },
    "comment_lines": {
-    "A": 2.955,
-    "H": 3.469
+    "A": 3.152,
+    "H": 3.528
    },
    "apology_or_hedge": {
     "A": 0.138,
@@ -233,16 +233,16 @@
      0.9862068965517241
     ],
     "n_tasks": 145,
-    "auc": 0.9307134363852557
+    "auc": 0.9334482758620689
    },
    "first_50pct": {
-    "paired_accuracy": 0.9586206896551724,
+    "paired_accuracy": 0.9517241379310345,
     "ci95": [
-     0.9241379310344827,
+     0.9172413793103448,
      0.9862068965517241
     ],
     "n_tasks": 145,
-    "auc": 0.8952913198573127
+    "auc": 0.8998929845422116
    },
    "first_75pct": {
     "paired_accuracy": 0.9689655172413794,
@@ -251,7 +251,7 @@
      0.993103448275862
     ],
     "n_tasks": 145,
-    "auc": 0.870653983353151
+    "auc": 0.8754934601664686
    }
   }
  }

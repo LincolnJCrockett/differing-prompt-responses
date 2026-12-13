@@ -1,9 +1,9 @@
-22:13:05 manipulation check
-22:13:06 primary
-22:16:11 primary done {'paired_accuracy': 0.9793103448275862, 'ci95': (0.9517241379310345, 1.0), 'n_tasks': 145, 'auc': 0.8864090368608799, 'perm_p': 0.000999000999000999, 'H1_supported': True}
-22:16:11 S1
-22:16:36 S2
-22:16:41 S3
-22:16:49 sensitivity
-22:16:58 exploratory
-22:17:06 wrote results\interim_n250_masked\analysis.json
+23:58:07 manipulation check
+23:58:09 primary
+00:00:49 primary done {'paired_accuracy': 0.9793103448275862, 'ci95': (0.9517241379310345, 1.0), 'n_tasks': 145, 'auc': 0.8907372175980974, 'perm_p': 0.000999000999000999, 'H1_supported': True}
+00:00:49 S1
+00:01:22 S2
+00:01:29 S3
+00:01:39 sensitivity
+00:01:45 exploratory
+00:01:54 wrote results\interim_n250_masked\analysis.json
