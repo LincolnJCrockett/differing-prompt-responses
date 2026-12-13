@@ -1,0 +1,11 @@
+22:05:24 manipulation check
+22:05:25 primary
+22:07:43 primary done {'paired_accuracy': 0.9724137931034482, 'ci95': (0.9448275862068966, 0.993103448275862), 'n_tasks': 145, 'auc': 0.8851961950059453, 'perm_p': 0.000999000999000999, 'H1_supported': True}
+22:07:43 S1
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 1481.69it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:11:38 S2
+22:11:42 S3
+22:11:51 sensitivity
+22:11:58 exploratory
+22:12:06 wrote results\interim_n250\analysis.json

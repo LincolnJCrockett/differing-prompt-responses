@@ -1,0 +1,269 @@
+{
+ "n_tasks_generated": 250,
+ "n_permutations": 1000,
+ "n_bootstrap": 10000,
+ "same_task_yes_rate": {
+  "A": 0.58,
+  "E": 0.528
+ },
+ "refusals": 0,
+ "truncated_by_arm": {
+  "A": 0.0,
+  "E": 0.0,
+  "H": 0.0
+ },
+ "manipulation_check": {
+  "paired_accuracy": 0.993103448275862,
+  "ci95": [
+   0.9793103448275862,
+   1.0
+  ],
+  "n_tasks": 145,
+  "auc": 0.9931510107015458,
+  "passed": true
+ },
+ "primary": {
+  "paired_accuracy": 0.9724137931034482,
+  "ci95": [
+   0.9448275862068966,
+   0.993103448275862
+  ],
+  "n_tasks": 145,
+  "auc": 0.8851961950059453,
+  "perm_p": 0.000999000999000999,
+  "H1_supported": true
+ },
+ "S1": {
+  "a_handcrafted": {
+   "paired_accuracy": 0.8,
+   "ci95": [
+    0.7310344827586207,
+    0.8620689655172413
+   ],
+   "n_tasks": 145,
+   "auc": 0.7181331747919144,
+   "perm_p": 0.000999000999000999,
+   "perm_p_holm": 0.001998001998001998
+  },
+  "b_embeddings": {
+   "paired_accuracy": 0.8758620689655172,
+   "ci95": [
+    0.8206896551724138,
+    0.9241379310344827
+   ],
+   "n_tasks": 145,
+   "auc": 0.8213555291319857,
+   "perm_p": 0.000999000999000999,
+   "perm_p_holm": 0.001998001998001998
+  }
+ },
+ "S2": {
+  "i_prompt_covariates_only": {
+   "paired_accuracy": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n_tasks": 145,
+   "auc": 0.9963139120095124
+  },
+  "ii_matched_subset": {
+   "n_tasks": 2,
+   "note": "too few matched tasks"
+  },
+  "iii_markdown_stripped": {
+   "paired_accuracy": 0.9724137931034482,
+   "ci95": [
+    0.9448275862068966,
+    0.993103448275862
+   ],
+   "n_tasks": 145,
+   "auc": 0.8857907253269917
+  },
+  "H2_supported": false
+ },
+ "S3": {
+  "transfer_HA_to_HE": {
+   "paired_accuracy": 0.7954545454545454,
+   "ci95": [
+    0.7272727272727273,
+    0.8636363636363636
+   ],
+   "n_tasks": 132,
+   "auc": 0.6363205922865014,
+   "H3_supported": false
+  },
+  "retrained_HE": {
+   "paired_accuracy": 0.7575757575757576,
+   "ci95": [
+    0.6818181818181818,
+    0.8257575757575758
+   ],
+   "n_tasks": 132,
+   "auc": 0.6325757575757576
+  }
+ },
+ "S4": {
+  "note": "Source B responses not yet available"
+ },
+ "sensitivity": {
+  "exclude_binoculars_flagged": {
+   "note": "Binoculars scores not yet computed"
+  },
+  "exclude_truncated": {
+   "paired_accuracy": 0.9724137931034482,
+   "ci95": [
+    0.9448275862068966,
+    0.993103448275862
+   ],
+   "n_tasks": 145,
+   "auc": 0.8851961950059453
+  },
+  "one_sample_per_prompt": {
+   "paired_accuracy": 0.9482758620689655,
+   "ci95": [
+    0.9103448275862069,
+    0.9793103448275862
+   ],
+   "n_tasks": 145,
+   "auc": 0.8733650416171225
+  }
+ },
+ "exploratory": {
+  "top_ngrams_ai_prompt": [
+   "and",
+   "the",
+   "or",
+   "run",
+   "report",
+   "haven",
+   "read",
+   "ll",
+   "parameter",
+   "no",
+   "read only",
+   "only",
+   "select",
+   "file",
+   "models",
+   "fullname",
+   "pattern",
+   "rg",
+   "session",
+   "tools",
+   "this session",
+   "existing",
+   "files",
+   "get childitem",
+   "childitem",
+   "recurse",
+   "select string",
+   "any",
+   "verified",
+   "no file"
+  ],
+  "top_ngrams_human_prompt": [
+   "you",
+   "main",
+   "can",
+   "can see",
+   "see",
+   "see your",
+   "main head",
+   "if you",
+   "value",
+   "return",
+   "from here",
+   "your",
+   "branch",
+   "pr",
+   "result",
+   "kind",
+   "if",
+   "here",
+   "cli",
+   "server",
+   "border",
+   "we",
+   "on",
+   "time",
+   "commit",
+   "so this",
+   "this is",
+   "the branch",
+   "you want",
+   "lines"
+  ],
+  "feature_means_by_arm": {
+   "words": {
+    "A": 647.514,
+    "H": 512.269
+   },
+   "code_blocks": {
+    "A": 2.528,
+    "H": 2.5
+   },
+   "code_char_share": {
+    "A": 0.288,
+    "H": 0.366
+   },
+   "headers": {
+    "A": 3.928,
+    "H": 2.559
+   },
+   "bullets": {
+    "A": 11.369,
+    "H": 7.91
+   },
+   "questions_outside_code": {
+    "A": 1.124,
+    "H": 0.814
+   },
+   "assumption_statement": {
+    "A": 0.621,
+    "H": 0.797
+   },
+   "restates_request": {
+    "A": 0.0,
+    "H": 0.014
+   },
+   "comment_lines": {
+    "A": 2.955,
+    "H": 3.466
+   },
+   "apology_or_hedge": {
+    "A": 0.138,
+    "H": 0.09
+   }
+  },
+  "early_detection": {
+   "first_25pct": {
+    "paired_accuracy": 0.9448275862068966,
+    "ci95": [
+     0.903448275862069,
+     0.9793103448275862
+    ],
+    "n_tasks": 145,
+    "auc": 0.9265992865636148
+   },
+   "first_50pct": {
+    "paired_accuracy": 0.9586206896551724,
+    "ci95": [
+     0.9241379310344827,
+     0.9862068965517241
+    ],
+    "n_tasks": 145,
+    "auc": 0.8931629013079668
+   },
+   "first_75pct": {
+    "paired_accuracy": 0.9758620689655172,
+    "ci95": [
+     0.9482758620689655,
+     0.996551724137931
+    ],
+    "n_tasks": 145,
+    "auc": 0.8692865636147443
+   }
+  }
+ }
+}
