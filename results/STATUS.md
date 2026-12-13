@@ -63,3 +63,4 @@
 - 2026-12-13 14:07 UTC: done **exploratory analyses (Arm L, Opus filter)**
 - 2026-12-13 14:07 UTC: arm L: H vs L paired accuracy 0.896 (matched only: 0.9056603773584906)
 - 2026-12-13 14:07 UTC: arm L units complete: 298
+- 2026-12-13 14:07 UTC: driver finished; waiting on: Source B prompts (author), Binoculars scores, Pangram check, spot-checks
