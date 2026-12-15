@@ -136,6 +136,23 @@ Arm L met its length target for 73.5% of tasks. Judge agreement: 57% (A), 77% (E
 | Apologies or hedges | 0.08 | 0.13 |
 | Comment lines | 3.31 | 2.86 |
 
+## Figures
+
+Full dataset, in `results/figures/` (PNG and PDF; regenerate with `python src/analysis/figures.py`). The script recomputes out-of-fold scores and checks them against `analysis.json` and `exploratory.json` before drawing.
+
+| Figure | Shows |
+|---|---|
+| `fig1_detectors` | H1 and S1: every detector beats chance; prompt length + markdown alone separates the prompts perfectly |
+| `fig2_paired_scores` | Per-task scores from the H-vs-A detector on A, L and E, Opus same-task filter (97%, 89%, 80% of tasks above the diagonal; 287, 265, 184 tasks) |
+| `fig3_writer_arms` | H2/H3 and Arm L: shorter or human-styled AI prompts weaken the signal but stay well above chance (Opus same-task filter; 0.80–0.97) |
+| `fig4_robustness` | Primary result under the Opus filter, one sample per prompt, and the writer-leak exclusions |
+| `fig5_early_detection` | Accuracy from the first 25/50/75% of each response |
+| `fig6_ngrams` | Most informative n-grams for each prompt author |
+| `fig7_lengths_by_arm` | Prompt and response length and markdown use by arm: prompts differ ~19× in median length, responses only 1.3×; 97–99% of responses use markdown in every arm |
+| `fig8_response_features` | Response features, AI-prompt vs human-prompt responses (ratio of means, bootstrap CI) |
+| `fig9_same_task_judges` | Same-task pass rates, registered (Haiku) vs Opus judge |
+| `fig10_learning_curve` | Exploratory: single-response accuracy (0.5 cutoff, held-out tasks, Opus filter) vs number of training responses; unrestricted AI 70% → 82%, length-matched 60% → 68%, style-imitating ~57% → 59%. From `src/analysis/run_learning_curve.py` → `results/learning_curve.json` |
+
 ## Caveats
 
 - The registered same-task judge passed only about half of H–A and H–E pairs, so the confirmatory analysis uses 166 of 298 tasks. The stronger Opus judge passes 287 with the same result.
@@ -147,4 +164,3 @@ Arm L met its length target for 73.5% of tasks. Judge agreement: 57% (A), 77% (E
 - S4 (needs the author-written Source B prompts).
 - Binoculars sensitivity analysis and the Pangram agreement check.
 - Manual spot-checks.
-- Figures for the full dataset (so far made only for the interim run at 250 units).
